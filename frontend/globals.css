@@ -1,0 +1,72 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f2f8ff;
+  --bg-dark: #050c15;
+  --surface: #ffffff;
+  --surface-dark: #0b1626;
+  --text: #122034;
+  --text-dark: #e2ecf9;
+  --primary: #0f6cbd;
+  --accent: #de6b48;
+  --mint: #0da678;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: radial-gradient(circle at 12% 16%, #d7eaff 0, rgba(215, 234, 255, 0) 35%),
+    radial-gradient(circle at 90% 24%, #ffe8db 0, rgba(255, 232, 219, 0) 42%),
+    linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+  color: var(--text);
+  @apply transition-colors duration-300;
+}
+
+.dark body {
+  background: radial-gradient(circle at 15% 22%, #13273d 0, rgba(19, 39, 61, 0) 42%),
+    radial-gradient(circle at 88% 14%, #3a1f2f 0, rgba(58, 31, 47, 0) 36%),
+    linear-gradient(180deg, #050b15 0%, #071224 100%);
+  color: var(--text-dark);
+}
+
+* {
+  @apply transition-colors duration-200;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-backdrop {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.surface-card {
+  @apply rounded-2xl border border-slate-200/80 bg-white/85 shadow-lg shadow-slate-200/40 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-900/75 dark:shadow-black/30;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-500;
+}
