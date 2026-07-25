@@ -30,7 +30,7 @@ cd ../frontend && npm install
 ```env
 # REQUIRED - Change from defaults!
 JWT_SECRET=<64-char random string>
-DATABASE_URL=postgresql://user:pass@hostname:5432/navimoney_db
+DATABASE_URL=postgresql://user:password@localhost:5432/database_name
 OPENAI_API_KEY=sk-<your key>
 
 # OPTIONAL but recommended
@@ -73,7 +73,7 @@ docker build -t navimoney-backend:latest ./backend
 docker run -d \
   --name navimoney-backend \
   -p 5000:5000 \
-  -e DATABASE_URL=postgresql://user:pass@postgres:5432/navimoney_db \
+  -e DATABASE_URL=postgresql://user:password@localhost:5432/database_name \
   -e JWT_SECRET=your-secret \
   -e OPENAI_API_KEY=sk-... \
   navimoney-backend:latest

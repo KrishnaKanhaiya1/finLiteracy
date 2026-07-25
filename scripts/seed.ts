@@ -384,6 +384,30 @@ async function seedDatabase() {
       }
     }
 
+    const ensureQuizQuestions = async (
+      lessonId: string,
+      language: string,
+      quizQuestions: LessonData['quizQuestions']
+    ) => {
+      for (const q of quizQuestions) {
+        const existingQuestion = await Database.queryOne(
+          'SELECT id FROM quiz_questions WHERE lesson_id = $1 AND question = $2 AND language = $3',
+          [lessonId, q.question, language]
+        );
+
+        if (!existingQuestion) {
+          await Database.create('quiz_questions', {
+            lesson_id: lessonId,
+            question: q.question,
+            options: q.options,
+            correct_answer: q.correct_answer,
+            explanation: q.explanation,
+            language,
+          });
+        }
+      }
+    };
+
     // Create lessons with quiz questions
     console.log('\nCreating lessons...');
     let lessonOrder = 1;
@@ -394,8 +418,7 @@ async function seedDatabase() {
         [lesson.en.title]
       );
 
-      if (!existingEn) {
-        const enLesson = await Database.create('lessons', {
+      const enLesson = existingEn || await Database.create('lessons', {
           title: lesson.en.title,
           description: lesson.en.description,
           content: lesson.en.content,
@@ -406,20 +429,16 @@ async function seedDatabase() {
           order_number: lessonOrder,
         });
 
-        // Create quiz questions for English lesson
-        for (const q of lesson.quizQuestions) {
-          await Database.create('quiz_questions', {
-            lesson_id: enLesson.id,
-            question: q.question,
-            options: q.options,
-            correct_answer: q.correct_answer,
-            explanation: q.explanation,
-            language: 'en',
-          });
-        }
+      // Ensure quiz questions exist for English lesson
+      await ensureQuizQuestions(enLesson.id, 'en', lesson.quizQuestions);
 
-        // Hindi version
-        await Database.create('lessons', {
+      // Hindi version
+      const existingHi = await Database.queryOne(
+        "SELECT id FROM lessons WHERE title = $1 AND language = 'hi'",
+        [lesson.hi.title]
+      );
+
+      const hiLesson = existingHi || await Database.create('lessons', {
           title: lesson.hi.title,
           description: lesson.hi.description,
           content: lesson.hi.content,
@@ -430,9 +449,11 @@ async function seedDatabase() {
           order_number: lessonOrder,
         });
 
-        console.log(`  ✓ Lesson ${lessonOrder}: ${lesson.en.title} (${lesson.quizQuestions.length} questions)`);
-        lessonOrder++;
-      }
+      // Keep Hindi flow functional by attaching quiz questions to Hindi lessons too.
+      await ensureQuizQuestions(hiLesson.id, 'hi', lesson.quizQuestions);
+
+      console.log(`  ✓ Lesson ${lessonOrder}: ${lesson.en.title} (${lesson.quizQuestions.length} questions)`);
+      lessonOrder++;
     }
 
     console.log('\n✓ Database seeding completed successfully!');

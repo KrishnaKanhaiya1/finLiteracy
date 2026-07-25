@@ -16,7 +16,7 @@ export const config = {
     port: parseInt(process.env.PORT || '5000'),
   },
   database: {
-    url: process.env.DATABASE_URL || process.env.POSTGRES_URL || 'postgresql://navimoney:navimoney123@localhost:5432/navimoney_db',
+    url: process.env.DATABASE_URL || process.env.POSTGRES_URL || 'postgresql://user:password@localhost:5432/database_name',
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'your-secret-key',

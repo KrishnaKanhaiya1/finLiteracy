@@ -19,6 +19,10 @@ export function LessonCard({ lesson, onComplete }: { lesson: any; onComplete?: (
     setLoading(true);
     try {
       const response = await apiClient.getLesson(lesson.id);
+      if (!response.questions || response.questions.length === 0) {
+        toast.error('Quiz not available for this lesson yet. Please try another lesson.');
+        return;
+      }
       setQuestions(response.questions);
       setShowQuiz(true);
       setAnswers(new Array(response.questions.length).fill(-1));

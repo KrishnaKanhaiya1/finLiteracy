@@ -2,15 +2,21 @@ import { Database } from '../database/index.js';
 
 export class LessonService {
   async getLessons(language: string = 'en', category?: string) {
-    let query = 'SELECT * FROM lessons WHERE language = $1';
+    let query = `
+      SELECT l.*
+      FROM lessons l
+      WHERE l.language = $1
+      AND EXISTS (
+        SELECT 1 FROM quiz_questions q WHERE q.lesson_id = l.id
+      )`;
     const params: any[] = [language];
 
     if (category) {
-      query += ' AND category = $2';
+      query += ' AND l.category = $2';
       params.push(category);
     }
 
-    query += ' ORDER BY order_number ASC';
+    query += ' ORDER BY l.order_number NULLS LAST, l.created_at ASC';
     const result = await Database.query(query, params);
     return result.rows;
   }

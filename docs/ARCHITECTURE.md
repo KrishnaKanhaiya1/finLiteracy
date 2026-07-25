@@ -302,7 +302,7 @@ volumes:
 
 ```env
 # Database
-DATABASE_URL=postgresql://user:pass@postgres:5432/db
+DATABASE_URL=postgresql://user:password@localhost:5432/database_name
 
 # Auth
 JWT_SECRET=your-secret

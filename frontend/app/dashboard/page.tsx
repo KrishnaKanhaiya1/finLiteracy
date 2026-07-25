@@ -14,6 +14,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [dashboard, setDashboard] = useState<any>(null);
+  const [dashboardError, setDashboardError] = useState<string | null>(null);
   
   // Initialize Real-time nudge listener from Firebase mapping via SSE
   useNudgeStream();
@@ -34,6 +35,7 @@ export default function DashboardPage() {
         setDashboard(response.dashboard);
       } catch (error) {
         console.error('Failed to load dashboard', error);
+        setDashboardError('Unable to load dashboard data. Please try signing in again.');
       } finally {
         setLoading(false);
       }
@@ -56,6 +58,17 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center h-96">
         <Loader className="animate-spin" size={32} />
+      </div>
+    );
+  }
+
+  if (dashboardError) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="surface-card p-6">
+          <h2 className="text-xl font-semibold mb-2">Dashboard Temporarily Unavailable</h2>
+          <p className="text-slate-600 dark:text-slate-300">{dashboardError}</p>
+        </div>
       </div>
     );
   }

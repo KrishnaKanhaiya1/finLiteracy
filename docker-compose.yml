@@ -25,7 +25,7 @@ services:
     container_name: navimoney-backend
     environment:
       NODE_ENV: ${NODE_ENV:-development}
-      DATABASE_URL: postgresql://${DB_USER:-navimoney}:${DB_PASSWORD:-navimoney123}@postgres:5432/${DB_NAME:-navimoney_db}
+      DATABASE_URL: postgresql://user:password@localhost:5432/database_name
       JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
       GEMINI_API_KEY: ${GEMINI_API_KEY}
       PORT: 5000
