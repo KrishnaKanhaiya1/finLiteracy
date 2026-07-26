@@ -1,4 +1,4 @@
-# 💰 NaviMoney (finLiteracy) — Youth Financial Literacy Platform
+# 💰 NaviMoney (finLiteracy) — Enterprise Financial Platform
 
 [![Next.js](https://img.shields.io/badge/Next.js-v14.x-black.svg?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-v5.x-blue.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
@@ -22,17 +22,7 @@ graph TD
 
 ---
 
-## ✨ UI Features & Functionality Inventory
-
-| UI Feature Module | Interactive Functionality | Real User Flow |
-| :--- | :--- | :--- |
-| **Gamified Micro-Lessons** | Interactive modules covering budgeting, savings, investing, and interest rates. | Select lesson module $\rightarrow$ Read lesson & take quiz $\rightarrow$ Earn XP points & completion badges. |
-| **Stock Trading Simulator** | Virtual portfolio simulator with real-time stock quotes, buy/sell orders, and P&L charts. | Search ticker $\rightarrow$ Input quantity $\rightarrow$ Click "Buy" $\rightarrow$ Portfolio updates in real-time. |
-| **Coach AI Chatbot** | Conversational AI financial advisor answering personal finance questions. | Open Coach tab $\rightarrow$ Ask "How do I start a mutual fund SIP?" $\rightarrow$ View tailored advice. |
-
----
-
-## 🛠️ Local Developer Setup
+## 🛠️ Local Setup
 
 ```bash
 git clone https://github.com/KrishnaKanhaiya1/finLiteracy.git
